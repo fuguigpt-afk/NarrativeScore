@@ -48,7 +48,7 @@ export function evaluate(report,rubrics) {
   return {axes,eligible,decision:eligible?'PASS':'FAIL',approval:'NOT_APPROVED'};
 }
 export function toCSV(report,rubrics) {
-  const q=value=>{const raw=String(value??'');const guarded=/^[=+@\t\r]/.test(raw)?`'${raw}`:raw;return '"'+guarded.replaceAll('"','""')+'"';};
+  const q=value=>{const raw=String(value??'');const guarded=/^[=+\-@\t\r]/.test(raw)?`'${raw}`:raw;return '"'+guarded.replaceAll('"','""')+'"';};
   const lines=[['axis','id','name','score','max','evidence','deduction','suggestion'].map(q).join(',')];
   for(const axis of AXES) for(const item of rubrics[axis].items){const r=report.scores[axis][item.id];lines.push([axis,item.id,item.name.en,r.score===null?'':r.score,item.weight,r.evidence,r.deduction,r.suggestion].map(q).join(','));}
   const result=evaluate(report,rubrics);
