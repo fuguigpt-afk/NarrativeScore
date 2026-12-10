@@ -1,0 +1,15 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {emptyReport,validateRubrics,validateReport,evaluate,grade,toCSV,toMarkdown} from '../src/core.mjs';
+const load=x=>JSON.parse(readFileSync(new URL(`../rubrics/${x}.json`,import.meta.url)));
+const rubrics=validateRubrics({logic:load('logic'),aesthetic:load('aesthetic')});
+const filled=(a=90,b=90)=>{const r=emptyReport(rubrics);for(const axis of ['logic','aesthetic']){let take=100-(axis==='logic'?a:b);for(const item of rubrics[axis].items){const deduction=Math.min(take,item.weight);r.scores[axis][item.id].score=item.weight-deduction;take-=deduction;}}return r;};
+test('both rubrics total 100 and unscored stays null',()=>{for(const axis of ['logic','aesthetic'])assert.equal(rubrics[axis].items.reduce((n,x)=>n+x.weight,0),100);const r=emptyReport(rubrics);assert.equal(r.scores.logic.A01.score,null);assert.equal(evaluate(r,rubrics).eligible,false);assert.equal(evaluate(r,rubrics).axes.logic.grade,null);});
+test('90/90 complete with no veto passes as eligibility only',()=>{const result=evaluate(filled(),rubrics);assert.equal(result.decision,'PASS');assert.equal(result.approval,'NOT_APPROVED');assert.equal(result.axes.logic.grade,'A');});
+test('100/100 veto fails',()=>{const r=filled(100,100);r.vetoes.logic.AV01=true;assert.equal(evaluate(r,rubrics).decision,'FAIL');});
+test('either axis below 90 fails',()=>{assert.equal(evaluate(filled(89,100),rubrics).eligible,false);assert.equal(evaluate(filled(100,89),rubrics).eligible,false);});
+test('incomplete fails despite high scores',()=>{const r=filled(100,100);r.scores.logic.A01.score=null;assert.equal(evaluate(r,rubrics).eligible,false);});
+test('score bounds and imported type reject',()=>{const r=filled();r.scores.logic.A01.score=16;assert.throws(()=>validateReport(r,rubrics));r.scores.logic.A01.score=-1;assert.throws(()=>validateReport(r,rubrics));r.scores.logic.A01.score='15';assert.throws(()=>validateReport(r,rubrics));});
+test('JSON round trip and exports preserve meaningful fields',()=>{const r=filled();r.project='Midnight Train';r.scores.logic.A01.evidence='A clue, with "quotes"';const parsed=JSON.parse(JSON.stringify(r));assert.deepEqual(validateReport(parsed,rubrics),r);assert.match(toCSV(r,rubrics),/Midnight Train/);assert.match(toMarkdown(r,rubrics),/Midnight Train/);});
+test('configurable thresholds and grade boundaries',()=>{const r=filled(89,89);r.thresholds={logic:85,aesthetic:85};assert.equal(evaluate(r,rubrics).eligible,true);for(const [score,expected] of [[95,'S'],[90,'A'],[80,'B'],[70,'C'],[60,'D'],[59,'F']])assert.equal(grade(score),expected);});

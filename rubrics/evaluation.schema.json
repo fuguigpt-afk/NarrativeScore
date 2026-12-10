@@ -1,0 +1,23 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "$id":"urn:narrativescore:evaluation:1.0.0",
+  "title":"NarrativeScore evaluation report v1.0.0",
+  "type":"object",
+  "required":["schemaVersion","rubricVersion","project","version","reviewer","thresholds","scores","vetoes"],
+  "additionalProperties":false,
+  "properties":{
+    "schemaVersion":{"const":"1.0.0"},"rubricVersion":{"const":"1.0.0"},
+    "project":{"type":"string","maxLength":500},"version":{"type":"string","maxLength":500},"reviewer":{"type":"string","maxLength":500},
+    "thresholds":{"type":"object","required":["logic","aesthetic"],"additionalProperties":false,"properties":{"logic":{"$ref":"#/$defs/threshold"},"aesthetic":{"$ref":"#/$defs/threshold"}}},
+    "scores":{"type":"object","required":["logic","aesthetic"],"additionalProperties":false,"properties":{"logic":{"$ref":"#/$defs/logicScores"},"aesthetic":{"$ref":"#/$defs/aestheticScores"}}},
+    "vetoes":{"type":"object","required":["logic","aesthetic"],"additionalProperties":false,"properties":{"logic":{"$ref":"#/$defs/logicVetoes"},"aesthetic":{"$ref":"#/$defs/aestheticVetoes"}}}
+  },
+  "$defs":{
+    "threshold":{"type":"integer","minimum":0,"maximum":100},
+    "row":{"type":"object","required":["score","evidence","deduction","suggestion"],"additionalProperties":false,"properties":{"score":{"type":["integer","null"],"minimum":0},"evidence":{"type":"string","maxLength":10000},"deduction":{"type":"string","maxLength":10000},"suggestion":{"type":"string","maxLength":10000}}},
+    "logicScores":{"type":"object","required":["A01","A02","A03","A04","A05","A06","A07","A08","A09","A10"],"additionalProperties":false,"properties":{"A01":{"allOf":[{"$ref":"#/$defs/row"},{"properties":{"score":{"maximum":15}}}]},"A02":{"allOf":[{"$ref":"#/$defs/row"},{"properties":{"score":{"maximum":15}}}]},"A03":{"allOf":[{"$ref":"#/$defs/row"},{"properties":{"score":{"maximum":10}}}]},"A04":{"allOf":[{"$ref":"#/$defs/row"},{"properties":{"score":{"maximum":15}}}]},"A05":{"allOf":[{"$ref":"#/$defs/row"},{"properties":{"score":{"maximum":10}}}]},"A06":{"allOf":[{"$ref":"#/$defs/row"},{"properties":{"score":{"maximum":10}}}]},"A07":{"allOf":[{"$ref":"#/$defs/row"},{"properties":{"score":{"maximum":10}}}]},"A08":{"allOf":[{"$ref":"#/$defs/row"},{"properties":{"score":{"maximum":5}}}]},"A09":{"allOf":[{"$ref":"#/$defs/row"},{"properties":{"score":{"maximum":5}}}]},"A10":{"allOf":[{"$ref":"#/$defs/row"},{"properties":{"score":{"maximum":5}}}]}}},
+    "aestheticScores":{"type":"object","required":["B01","B02","B03","B04","B05","B06","B07","B08","B09","B10"],"additionalProperties":false,"properties":{"B01":{"allOf":[{"$ref":"#/$defs/row"},{"properties":{"score":{"maximum":10}}}]},"B02":{"allOf":[{"$ref":"#/$defs/row"},{"properties":{"score":{"maximum":10}}}]},"B03":{"allOf":[{"$ref":"#/$defs/row"},{"properties":{"score":{"maximum":15}}}]},"B04":{"allOf":[{"$ref":"#/$defs/row"},{"properties":{"score":{"maximum":15}}}]},"B05":{"allOf":[{"$ref":"#/$defs/row"},{"properties":{"score":{"maximum":10}}}]},"B06":{"allOf":[{"$ref":"#/$defs/row"},{"properties":{"score":{"maximum":10}}}]},"B07":{"allOf":[{"$ref":"#/$defs/row"},{"properties":{"score":{"maximum":10}}}]},"B08":{"allOf":[{"$ref":"#/$defs/row"},{"properties":{"score":{"maximum":5}}}]},"B09":{"allOf":[{"$ref":"#/$defs/row"},{"properties":{"score":{"maximum":5}}}]},"B10":{"allOf":[{"$ref":"#/$defs/row"},{"properties":{"score":{"maximum":10}}}]}}},
+    "logicVetoes":{"type":"object","required":["AV01","AV02","AV03","AV04","AV05","AV06","AV07"],"additionalProperties":false,"properties":{"AV01":{"type":"boolean"},"AV02":{"type":"boolean"},"AV03":{"type":"boolean"},"AV04":{"type":"boolean"},"AV05":{"type":"boolean"},"AV06":{"type":"boolean"},"AV07":{"type":"boolean"}}},
+    "aestheticVetoes":{"type":"object","required":["BV01","BV02","BV03","BV04","BV05","BV06","BV07"],"additionalProperties":false,"properties":{"BV01":{"type":"boolean"},"BV02":{"type":"boolean"},"BV03":{"type":"boolean"},"BV04":{"type":"boolean"},"BV05":{"type":"boolean"},"BV06":{"type":"boolean"},"BV07":{"type":"boolean"}}}
+  }
+}

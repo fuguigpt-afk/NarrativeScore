@@ -1,0 +1,3 @@
+# Privacy and security
+
+The app makes no application network requests beyond same-origin static files. No login, API key, telemetry, analytics, cookies, database or backend is used. Scores and text stay in browser local storage and leave the device only when the user downloads a report or shares it. The service worker caches only public app assets. Import accepts JSON up to 2 MB, checks version, required fields, score bounds, string lengths and veto types. User-entered text is rendered through `textContent` or form values, not as HTML. CSV cells are quoted; spreadsheet software may interpret cells beginning with formula characters, so review CSV before opening in a spreadsheet. GitHub Pages serves static source and examples; never commit private scripts or reports.

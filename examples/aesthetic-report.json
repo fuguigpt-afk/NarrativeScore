@@ -1,0 +1,157 @@
+{
+  "schemaVersion": "1.0.0",
+  "rubricVersion": "1.0.0",
+  "project": "Midnight Train (fictional)",
+  "version": "draft-1",
+  "reviewer": "Audience Agent",
+  "thresholds": {
+    "logic": 90,
+    "aesthetic": 90
+  },
+  "scores": {
+    "logic": {
+      "A01": {
+        "score": null,
+        "evidence": "",
+        "deduction": "",
+        "suggestion": ""
+      },
+      "A02": {
+        "score": null,
+        "evidence": "",
+        "deduction": "",
+        "suggestion": ""
+      },
+      "A03": {
+        "score": null,
+        "evidence": "",
+        "deduction": "",
+        "suggestion": ""
+      },
+      "A04": {
+        "score": null,
+        "evidence": "",
+        "deduction": "",
+        "suggestion": ""
+      },
+      "A05": {
+        "score": null,
+        "evidence": "",
+        "deduction": "",
+        "suggestion": ""
+      },
+      "A06": {
+        "score": null,
+        "evidence": "",
+        "deduction": "",
+        "suggestion": ""
+      },
+      "A07": {
+        "score": null,
+        "evidence": "",
+        "deduction": "",
+        "suggestion": ""
+      },
+      "A08": {
+        "score": null,
+        "evidence": "",
+        "deduction": "",
+        "suggestion": ""
+      },
+      "A09": {
+        "score": null,
+        "evidence": "",
+        "deduction": "",
+        "suggestion": ""
+      },
+      "A10": {
+        "score": null,
+        "evidence": "",
+        "deduction": "",
+        "suggestion": ""
+      }
+    },
+    "aesthetic": {
+      "B01": {
+        "score": 9,
+        "evidence": "The opening train announcement creates a clear question.",
+        "deduction": "One transition needs clearer setup.",
+        "suggestion": "Add one observable beat before the reveal."
+      },
+      "B02": {
+        "score": 9,
+        "evidence": "The opening train announcement creates a clear question.",
+        "deduction": "One transition needs clearer setup.",
+        "suggestion": "Add one observable beat before the reveal."
+      },
+      "B03": {
+        "score": 14,
+        "evidence": "The opening train announcement creates a clear question.",
+        "deduction": "One transition needs clearer setup.",
+        "suggestion": "Add one observable beat before the reveal."
+      },
+      "B04": {
+        "score": 14,
+        "evidence": "The opening train announcement creates a clear question.",
+        "deduction": "One transition needs clearer setup.",
+        "suggestion": "Add one observable beat before the reveal."
+      },
+      "B05": {
+        "score": 9,
+        "evidence": "The opening train announcement creates a clear question.",
+        "deduction": "One transition needs clearer setup.",
+        "suggestion": "Add one observable beat before the reveal."
+      },
+      "B06": {
+        "score": 9,
+        "evidence": "The opening train announcement creates a clear question.",
+        "deduction": "One transition needs clearer setup.",
+        "suggestion": "Add one observable beat before the reveal."
+      },
+      "B07": {
+        "score": 9,
+        "evidence": "The opening train announcement creates a clear question.",
+        "deduction": "One transition needs clearer setup.",
+        "suggestion": "Add one observable beat before the reveal."
+      },
+      "B08": {
+        "score": 4,
+        "evidence": "The opening train announcement creates a clear question.",
+        "deduction": "One transition needs clearer setup.",
+        "suggestion": "Add one observable beat before the reveal."
+      },
+      "B09": {
+        "score": 4,
+        "evidence": "The opening train announcement creates a clear question.",
+        "deduction": "One transition needs clearer setup.",
+        "suggestion": "Add one observable beat before the reveal."
+      },
+      "B10": {
+        "score": 9,
+        "evidence": "The opening train announcement creates a clear question.",
+        "deduction": "One transition needs clearer setup.",
+        "suggestion": "Add one observable beat before the reveal."
+      }
+    }
+  },
+  "vetoes": {
+    "logic": {
+      "AV01": false,
+      "AV02": false,
+      "AV03": false,
+      "AV04": false,
+      "AV05": false,
+      "AV06": false,
+      "AV07": false
+    },
+    "aesthetic": {
+      "BV01": false,
+      "BV02": false,
+      "BV03": false,
+      "BV04": false,
+      "BV05": false,
+      "BV06": false,
+      "BV07": false
+    }
+  }
+}

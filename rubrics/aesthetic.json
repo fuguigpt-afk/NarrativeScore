@@ -1,0 +1,25 @@
+{
+  "id": "aesthetic", "version": "1.0.0", "suggested": true,
+  "title": {"zh": "创作审美与观众体验", "en": "Aesthetics & Audience Experience"},
+  "items": [
+    {"id":"B01","weight":10,"required":true,"name":{"zh":"核心概念与创意","en":"Core concept and originality"}},
+    {"id":"B02","weight":10,"required":true,"name":{"zh":"开场钩子","en":"Opening hook"}},
+    {"id":"B03","weight":15,"required":true,"name":{"zh":"悬疑张力与好奇心","en":"Suspense and curiosity"}},
+    {"id":"B04","weight":15,"required":true,"name":{"zh":"人物塑造与情感","en":"Character and emotion"}},
+    {"id":"B05","weight":10,"required":true,"name":{"zh":"结构与叙事节奏","en":"Structure and pacing"}},
+    {"id":"B06","weight":10,"required":true,"name":{"zh":"反转设计与冲击力","en":"Twist design and impact"}},
+    {"id":"B07","weight":10,"required":true,"name":{"zh":"文案与台词审美","en":"Prose and dialogue"}},
+    {"id":"B08","weight":5,"required":true,"name":{"zh":"物证与视觉叙事","en":"Evidence and visual storytelling"}},
+    {"id":"B09","weight":5,"required":true,"name":{"zh":"沉浸感与真实感","en":"Immersion and authenticity"}},
+    {"id":"B10","weight":10,"required":true,"name":{"zh":"结局余韵与二刷价值","en":"Ending resonance and rewatch value"}}
+  ],
+  "vetoes": [
+    {"id":"BV01","name":{"zh":"开场缺乏观看动力","en":"Opening gives no reason to continue"}},
+    {"id":"BV02","name":{"zh":"剧情依赖大量解释性文字","en":"Plot depends on extensive exposition"}},
+    {"id":"BV03","name":{"zh":"人物沦为传递线索的工具","en":"Characters exist only to relay clues"}},
+    {"id":"BV04","name":{"zh":"核心反转容易提前猜中且缺乏其他观看价值","en":"Main twist is obvious with no other viewing value"}},
+    {"id":"BV05","name":{"zh":"必须阅读编剧解释才能理解主线","en":"Main plot requires the writer's explanation"}},
+    {"id":"BV06","name":{"zh":"结局让人感觉故事没有写完","en":"Ending feels unfinished"}},
+    {"id":"BV07","name":{"zh":"为完成反转数量而强行制造反转","en":"Twists are forced to meet a quota"}}
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "id": "logic", "version": "1.0.0", "suggested": true,
+  "title": {"zh": "逻辑与叙事严密度", "en": "Logic & Narrative Integrity"},
+  "items": [
+    {"id":"A01","weight":15,"required":true,"name":{"zh":"因果逻辑","en":"Causal logic"}},
+    {"id":"A02","weight":15,"required":true,"name":{"zh":"人物动机","en":"Character motivation"}},
+    {"id":"A03","weight":10,"required":true,"name":{"zh":"时间与空间一致性","en":"Time and space consistency"}},
+    {"id":"A04","weight":15,"required":true,"name":{"zh":"物证与推理","en":"Evidence and inference"}},
+    {"id":"A05","weight":10,"required":true,"name":{"zh":"人物认知与信息差","en":"Character knowledge and information gaps"}},
+    {"id":"A06","weight":10,"required":true,"name":{"zh":"伏笔与回收","en":"Setup and payoff"}},
+    {"id":"A07","weight":10,"required":true,"name":{"zh":"世界观与现实可信度","en":"Worldbuilding and plausibility"}},
+    {"id":"A08","weight":5,"required":true,"name":{"zh":"悬疑公平性","en":"Mystery fairness"}},
+    {"id":"A09","weight":5,"required":true,"name":{"zh":"结局与因果闭合","en":"Ending and causal closure"}},
+    {"id":"A10","weight":5,"required":true,"name":{"zh":"桌面交互逻辑","en":"Desktop interaction logic"}}
+  ],
+  "vetoes": [
+    {"id":"AV01","name":{"zh":"核心因果链不成立","en":"Core causal chain fails"}},
+    {"id":"AV02","name":{"zh":"关键时间或空间矛盾","en":"Critical time or space contradiction"}},
+    {"id":"AV03","name":{"zh":"关键人物缺乏合理动机","en":"Key character lacks credible motivation"}},
+    {"id":"AV04","name":{"zh":"决定性证据不能支持结论","en":"Decisive evidence does not support the conclusion"}},
+    {"id":"AV05","name":{"zh":"反转依赖临时补充的隐藏设定","en":"Twist relies on newly introduced hidden rules"}},
+    {"id":"AV06","name":{"zh":"开放结局缺乏多种自洽解释","en":"Open ending lacks multiple coherent interpretations"}},
+    {"id":"AV07","name":{"zh":"人物掌握不可能获得的信息","en":"Character has impossible knowledge"}}
+  ]
+}
